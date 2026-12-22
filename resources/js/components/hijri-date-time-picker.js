@@ -4,14 +4,17 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import localeData from 'dayjs/plugin/localeData';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import HijriCalendarSystem from "@calidy/dayjs-calendarsystems/calendarSystems/HijriCalendarSystem";
+import UmmAlQuraCalendarSystem from "../calendars/UmmAlQuraCalendarSystem";
+import atomicCalendarSet from "../calendars/atomicCalendarSet";
 
 dayjs.extend(customParseFormat);
 dayjs.extend(localeData);
 dayjs.extend(timezone);
 dayjs.extend(utc);
 dayjs.extend(calendarSystems);
-dayjs.registerCalendarSystem('hijri', new HijriCalendarSystem());
+const hijriCalendar = new UmmAlQuraCalendarSystem();
+dayjs.registerCalendarSystem('hijri', hijriCalendar);
+dayjs.extend(atomicCalendarSet, { calendars: { hijri: hijriCalendar } });
 
 window.dayjs = dayjs;
 
